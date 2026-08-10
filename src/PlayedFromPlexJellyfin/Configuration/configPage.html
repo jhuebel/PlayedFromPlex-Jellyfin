@@ -1,0 +1,88 @@
+<div id="playedFromPlexJellyfinConfigurationPage" data-role="page"
+    class="page type-interior pluginConfigurationPage playedFromPlexJellyfinConfigurationPage" data-controller="__plugin/playedfromplexjellyfinjs">
+    <div data-role="content">
+        <div class="content-primary">
+
+            <h1>Played From Plex (Jellyfin)</h1>
+
+            <form id="playedFromPlexJellyfinConfigurationForm">
+
+                <h2>Plex Connection</h2>
+                <div class="inputContainer">
+                    <input is="emby-input" type="text" id="txtServerUrl" label="Plex server URL:" placeholder="http://192.168.1.10:32400" />
+                </div>
+                <div class="inputContainer">
+                    <input is="emby-input" type="text" id="txtToken" label="X-Plex-Token:" />
+                    <div class="fieldDescription">The owner account's Plex token. See Plex's support article on finding your token.</div>
+                </div>
+                <div>
+                    <button is="emby-button" type="button" id="btnTestConnection" class="raised block"><span>Test Connection</span></button>
+                </div>
+                <div id="testConnectionResult" class="fieldDescription"></div>
+
+                <h2>User Mappings</h2>
+                <p class="fieldDescription">
+                    Map each Plex user (owner, Home/managed users, and friends you've shared
+                    libraries with) whose watched status should be imported into a specific
+                    Jellyfin user. Click Test Connection above first so the Plex user list can be
+                    loaded.
+                </p>
+                <div class="mappingsHeaderRow" style="display:flex;align-items:center;gap:0.75em;padding:0.2em 0;margin-top:0.5em;font-weight:600;font-size:0.9em;opacity:0.8;">
+                    <div style="flex:1;min-width:0;">Plex user</div>
+                    <div style="flex:1;min-width:0;">Jellyfin user</div>
+                    <div style="width:32px;"></div>
+                </div>
+                <div id="mappingsContainer"></div>
+                <div style="margin-top:0.5em;">
+                    <button is="emby-button" type="button" id="btnAddMapping" class="raised block"><span>Add Mapping</span></button>
+                </div>
+
+                <h2>Sync Options</h2>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="chkSyncResumePosition" />
+                        <span>Sync resume position</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Import in-progress playback position for partially-watched items, not just fully-watched ones.
+                    </div>
+                </div>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="chkSyncPlayCount" />
+                        <span>Sync play count</span>
+                    </label>
+                </div>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="chkOverwriteUnwatched" />
+                        <span>Allow Plex to mark items unwatched in Jellyfin</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Off by default: sync only ever adds played status. It never clears existing
+                        Jellyfin watched history just because Plex doesn't have watched data for an
+                        item.
+                    </div>
+                </div>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="chkTitleYearFallback" />
+                        <span>Use title/year matching when no provider id match is found</span>
+                    </label>
+                </div>
+
+                <h2>Status</h2>
+                <div id="syncStatus" class="fieldDescription"></div>
+                <div>
+                    <button is="emby-button" type="button" id="btnSyncNow" class="raised block"><span>Sync Now</span></button>
+                </div>
+                <div id="syncNowResult" class="fieldDescription"></div>
+
+                <br />
+                <div>
+                    <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

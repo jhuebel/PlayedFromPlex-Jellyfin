@@ -1,0 +1,16 @@
+{
+  "category": "General",
+  "changelog": "1.0.0.0: initial release, one-way Plex -> Jellyfin played status sync for Movies and TV Shows.",
+  "description": "One-way sync of played status, resume position, and play counts from a Plex Media Server into Jellyfin, with per-user mapping between Plex Home/managed users, friends, and Jellyfin users.",
+  "guid": "b1f8120c-738c-4e0d-a714-38b412c2a2e4",
+  "name": "Played From Plex (Jellyfin)",
+  "overview": "Imports played status, play counts, and resume positions for Movies and TV Shows from a Plex Media Server.",
+  "owner": "jhuebel",
+  "targetAbi": "10.11.11.0",
+  "timestamp": "2026-08-10T00:00:00Z",
+  "version": "1.0.0.0",
+  "imagePath": "thumb.png",
+  "assemblies": [
+    "PlayedFromPlexJellyfin.dll"
+  ]
+}
