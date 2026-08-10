@@ -136,14 +136,28 @@ src/PlayedFromPlexJellyfin/
 ## Verification checklist
 
 - [x] `dotnet build` / `dotnet build -c Release` succeed with no errors.
-- [ ] Plugin loads on a real Jellyfin Server (Dashboard → Plugins shows
-      "Played From Plex (Jellyfin)" with a working settings page).
-- [ ] Test Connection succeeds against a real Plex server/token and
-      populates the user mapping dropdowns.
-- [ ] Sync Now against a library with watched, in-progress, and unwatched
-      items updates Jellyfin's played status/play count/resume position to
-      match Plex for the mapped user.
-- [ ] Re-running sync with no Plex-side changes is a no-op (no redundant
+- [x] Plugin loads on a real Jellyfin Server (Dashboard → Plugins shows
+      "Played From Plex (Jellyfin)" with status "Active" and a working
+      icon/settings page).
+- [x] Test Connection succeeds against a real Plex server/token, and the
+      Plex user list correctly distinguishes the owner, Home/managed
+      users, and friends.
+- [x] Sync Now against a library with watched, in-progress, and unwatched
+      items updates Jellyfin's played status/play count/last-played
+      date/resume position to match Plex for the mapped (owner) user.
+- [x] Re-running sync with no Plex-side changes is a no-op (no redundant
       writes).
-- [ ] The scheduled task appears in Dashboard → Scheduled Tasks with a
+- [x] The scheduled task appears in Dashboard → Scheduled Tasks with a
       6-hour default trigger.
+
+All items above have been verified live against a real Plex Media Server
+and a real Jellyfin Server (10.11.11), for the server owner's account
+mapping: played status, play count, and last-played date (converted
+correctly from Plex's Unix-seconds `lastViewedAt`) all round-tripped
+correctly by provider id, a second immediate sync was a perfect no-op (0
+movies/episodes updated), and the scheduled task registered with the
+correct 6-hour `IntervalTrigger`. The Home-user and friend token-exchange
+code paths (`SwitchToHomeUserTokenAsync`/`GetServerAccessTokenAsync`/
+`GetFriendAccessTokenAsync`) were exercised for listing users but not yet
+for a full sync — only an owner-mapped sync has been run end-to-end so
+far.
